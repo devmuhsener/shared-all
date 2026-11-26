@@ -1,5 +1,6 @@
 using Shared.Core.Context;
 using Shared.Core.Domain.Exceptions;
+using UnauthorizedAccessException = Shared.Core.Domain.Exceptions.UnauthorizedAccessException;
 
 namespace Shared.Core.Application;
 
@@ -26,6 +27,12 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
         return accessor.Context.ActorType.Equals("guest", StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// If the actor is user, returns true and gives you his ID.
+    /// If the actor is admin or system, then returns false.
+    /// </summary>
+    /// <param name="userId"></param>
+    /// <returns></returns>
     public bool TryGetUserId(out Guid? userId)
     {
         if (IsUser())
@@ -36,6 +43,34 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
 
         userId = null;
         return false;
+    }
+
+
+    public void EnsureAuthorized(Guid resourceOwnerId)
+    {
+        // If actor is system or Admin, then OK.
+        if (IsSystem() || IsAdmin())
+        {
+            return;
+        }
+
+        // If the actor is Guest, then NO.
+        if (IsGuest())
+        {
+            throw new UnauthorizedException();
+        }
+
+
+        if (IsUser())
+        {
+            if (ExtractUserId() != resourceOwnerId)
+            {
+                throw new NotFoundException("Resource not found.", "RESOURCE_NOT_FOUND");
+            }
+        }
+
+
+        throw new InvalidOperationException("Actor can be `system`, `admin` , `guest` or `user`");
     }
 
 

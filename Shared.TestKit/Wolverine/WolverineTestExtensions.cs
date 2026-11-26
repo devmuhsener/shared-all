@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Shared.Core.Context;
+using Shared.TestKit.Extensions;
 using Shared.Wolverine;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;

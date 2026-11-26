@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,7 +14,8 @@ public static class HttpResponseExtensions
     {
         PropertyNameCaseInsensitive = true,
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
-        DictionaryKeyPolicy = JsonNamingPolicy.SnakeCaseLower
+        DictionaryKeyPolicy = JsonNamingPolicy.SnakeCaseLower,
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) }
     };
 
     public static async Task<T> ReadAsJsonAsync<T>(
@@ -130,10 +132,23 @@ public static class HttpResponseExtensions
         return details;
     }
 
+    public static Task ShouldBeOkAsync(this HttpResponseMessage response)
+    {
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        return Task.CompletedTask;
+    }
+
+
     public static async Task<CustomProblemDetails> ShouldBeUnauthorizedAsync(this HttpResponseMessage response)
     {
         response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
         return await response.ReadAsJsonAsync<CustomProblemDetails>();
+    }
+
+    public static Task ShouldBeCreated(this HttpResponseMessage response)
+    {
+        response.StatusCode.Should().Be(HttpStatusCode.Created);
+        return Task.CompletedTask;
     }
 
     public static Task ShouldBeNoContent(this HttpResponseMessage response)

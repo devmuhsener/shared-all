@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Shared.Core.Context;
 using Shared.Core.Domain.Events;
 
 namespace Shared.Events;
@@ -11,6 +12,7 @@ public interface IDomainEventPublisher
 
 public class DomainEventPublisher(
     IServiceProvider serviceProvider,
+    IExecutionContextAccessor accessor,
     DomainEventRegistry registry) : IDomainEventPublisher
 {
     public async Task PublishTransactionalAsync(IDomainEvent @event, CancellationToken cancellationToken = default)
@@ -30,6 +32,8 @@ public class DomainEventPublisher(
     public async Task PublishPostCommitAsync(IDomainEvent @event, CancellationToken cancellationToken = default)
     {
         var handlers = registry.GetPostCommitHandlers(@event.GetType());
+
+        var context = accessor.Context;
 
         foreach (var registration in handlers)
         {

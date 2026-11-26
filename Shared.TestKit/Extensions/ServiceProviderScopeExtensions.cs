@@ -1,9 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Shared.Core.Context;
 using Shared.TestKit.Context;
-using Wolverine;
 
-namespace Shared.TestKit;
+namespace Shared.TestKit.Extensions;
 
 public static class ServiceProviderScopeExtensions
 {

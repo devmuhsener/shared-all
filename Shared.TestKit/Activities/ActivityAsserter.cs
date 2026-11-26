@@ -1,6 +1,7 @@
 using Shared.Activities.Domain;
 using Shared.Activities.Infra.Persistence.Context;
 using Shared.Core.Context;
+using Shared.TestKit.Extensions;
 
 namespace Shared.TestKit.Activities;
 

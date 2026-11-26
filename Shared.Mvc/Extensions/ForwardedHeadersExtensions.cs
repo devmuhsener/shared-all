@@ -20,7 +20,9 @@ public static class ForwardedHeadersExtensions
             options.KnownIPNetworks.Clear();
             options.KnownProxies.Clear();
 
-            var section = configuration.GetSection(SectionName);
+            var section = configuration.GetSection("Network:ForwardedHeaders").Exists()
+                ? configuration.GetSection("Network:ForwardedHeaders")
+                : configuration.GetSection(SectionName);
 
             var forwardLimit = section.GetValue<int?>("ForwardLimit");
             if (forwardLimit.HasValue)

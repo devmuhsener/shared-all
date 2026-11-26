@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
 using Shared.Core.Context;
+using Shared.TestKit.Extensions;
 using Wolverine;
 using Wolverine.Persistence.Durability;
 using Wolverine.Tracking;

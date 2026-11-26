@@ -20,7 +20,10 @@ public static class DependencyInjection
         // Add Configuration
         if (configuration != null)
         {
-            services.Configure<ClientOptions>(configuration.GetSection(ClientOptions.SectionName));
+            var networkSection = configuration.GetSection(ClientOptions.SectionName).Exists()
+                ? configuration.GetSection(ClientOptions.SectionName)
+                : configuration.GetSection("ClientSettings");
+            services.Configure<ClientOptions>(networkSection);
         }
 
         services.AddScoped<IIpResolver, IpResolver>();

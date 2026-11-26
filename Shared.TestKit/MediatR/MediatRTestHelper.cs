@@ -1,5 +1,6 @@
 using MediatR;
 using Shared.Core.Context;
+using Shared.TestKit.Extensions;
 
 namespace Shared.TestKit.MediatR;
 

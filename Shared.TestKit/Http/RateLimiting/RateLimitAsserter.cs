@@ -55,5 +55,9 @@ public class RateLimitAsserter(TestRequestBuilder builder, int permitLimit)
         return blockedResponse;
     }
 
-  
+
+    public async Task<HttpResponseMessage> OnDeleteAsync()
+    {
+        return await ExecuteLoopAsync(() => builder.DeleteAsync(), CancellationToken.None);
+    }
 }
