@@ -1,9 +1,3 @@
-using MailKit.Net.Smtp;
-using MailKit.Security;
-using Microsoft.Extensions.Logging;
-using MimeKit;
-using MimeKit.Text;
-
 namespace Shared.Emails;
 
 public class EmailService(

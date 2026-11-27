@@ -1,11 +1,12 @@
 using System.Collections.Concurrent;
 using Fluid;
+using Fluid.Filters;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace Shared.Emails;
 
-public class EmailTemplateService(IWebHostEnvironment? webHostEnvironment, ILogger<EmailTemplateService> logger)
+public class EmailTemplateService(ILogger<EmailTemplateService> logger, IWebHostEnvironment? webHostEnvironment = null)
     : IEmailTemplateService
 {
     private readonly ConcurrentDictionary<string, string> _templateCache = new(StringComparer.OrdinalIgnoreCase);
@@ -25,10 +26,21 @@ public class EmailTemplateService(IWebHostEnvironment? webHostEnvironment, ILogg
             logger.LogInformation("Loading email template '{TemplateKey}' from host path: {FilePath}", templateKey,
                 filePath);
             var content = await File.ReadAllTextAsync(filePath, cancellationToken);
+            if (string.IsNullOrWhiteSpace(content))
+            {
+                throw new InvalidOperationException(
+                    $"Template content cannot be blank. FilePath: '{filePath}', TemplateKey: '{templateKey}'");
+            }
             _templateCache[templateKey] = content;
         }
         else
         {
+            if (string.IsNullOrWhiteSpace(defaultTemplate))
+            {
+                throw new InvalidOperationException(
+                    $"Default template cannot be blank. Template Key. {templateKey}");
+            }
+
             logger.LogWarning(
                 "Host template file not found at {FilePath}. Fallback to default in-memory template for '{TemplateKey}'.",
                 filePath, templateKey);

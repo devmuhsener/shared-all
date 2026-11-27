@@ -7,6 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Npgsql" Version="10.0.3" />
+        <PackageReference Include="Respawn" Version="7.0.0" />
         <PackageReference Include="AwesomeAssertions" Version="8.0.1" />
         <PackageReference Include="Bogus" Version="35.6.5" />
         <PackageReference Include="NSubstitute" Version="6.2.0" />
@@ -15,6 +17,8 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\Shared.DevContainers\Shared.DevContainers.csproj" />
+        <ProjectReference Include="..\Shared.Emails\Shared.Emails.csproj" />
         <ProjectReference Include="..\Shared.Activities\Shared.Activities.csproj" />
         <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
         <ProjectReference Include="..\Shared.Wolverine\Shared.Wolverine.csproj" />
