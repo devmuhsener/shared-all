@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -22,6 +23,33 @@ namespace Shared.Mvc.Handlers
 
             switch (exception)
             {
+                case BadHttpRequestException badHttp:
+                    problemDetails.Title = "Invalid request payload.";
+                    problemDetails.Status = badHttp.StatusCode;
+                    problemDetails.Detail = badHttp.Message;
+                    problemDetails.Extensions["code"] = "INVALID_REQUEST_PAYLOAD";
+                    break;
+                case JsonException jsonEx:
+                    problemDetails.Title = "One or more validation errors occurred.";
+                    problemDetails.Status = (int)HttpStatusCode.BadRequest;
+                    problemDetails.Detail = jsonEx.Message;
+                    problemDetails.Extensions["code"] = "INVALID_JSON";
+                    if (!string.IsNullOrWhiteSpace(jsonEx.Path))
+                    {
+                        var propName = jsonEx.Path.TrimStart('$', '.').ToLowerInvariant();
+                        if (string.IsNullOrWhiteSpace(propName)) propName = "body";
+                        problemDetails.Extensions["errors"] = new Dictionary<string, string[]>
+                        {
+                            [propName] = ["INVALID_FORMAT"]
+                        };
+                    }
+                    break;
+                case FormatException formatEx:
+                    problemDetails.Title = "One or more validation errors occurred.";
+                    problemDetails.Status = (int)HttpStatusCode.BadRequest;
+                    problemDetails.Detail = formatEx.Message;
+                    problemDetails.Extensions["code"] = "INVALID_FORMAT";
+                    break;
                 case EntityNotFoundException enf:
                     problemDetails.Title = "Entity not found.";
                     problemDetails.Status = (int)HttpStatusCode.NotFound;
@@ -53,17 +81,33 @@ namespace Shared.Mvc.Handlers
                     problemDetails.Detail = unauthorized.Message;
                     break;
                 case FluentValidation.ValidationException validation:
+
+                    // TODO: Refactor this code later. 
+                    // We must convert UsernameReserved error to http 409 conflict error.
+                    // ==============================
+                    if (validation.Errors.Any(x => x.ErrorCode == "USERNAME_RESERVED"))
+                    {
+                        problemDetails.Title = "Conflict";
+                        problemDetails.Status = (int)HttpStatusCode.Conflict;
+                        problemDetails.Detail = "This username is reserved.";
+                        problemDetails.Extensions["code"] = "USERNAME_RESERVED";
+                        break;
+                    }
+
+                    // ==============================
+
                     problemDetails.Extensions.Add(
                         "errors",
                         validation.Errors.GroupBy(x => x.PropertyName.Trim())
                             .ToDictionary(
-                                keySelector: g => g.Key,
+                                keySelector: g => g.Key.Trim().ToLowerInvariant(),
                                 elementSelector: g => g.Select(e => e.ErrorCode).ToList()
                             )
                     );
+
                     problemDetails.Title = "One or more validation errors occurred.";
                     problemDetails.Status = (int)HttpStatusCode.BadRequest;
-                    problemDetails.Extensions["code"] = "VALIDATION_FAILED";
+                    problemDetails.Extensions["code"] = "VALIDATION_ERROR";
                     break;
                 case AppException appEx:
                     problemDetails.Title = appEx.Title;
@@ -78,6 +122,14 @@ namespace Shared.Mvc.Handlers
 
                     if (appEx is ValidationException validationEx)
                     {
+                        if (validationEx.Errors.Values.Any(codes => codes.Contains("USERNAME_RESERVED")))
+                        {
+                            problemDetails.Title = "Conflict";
+                            problemDetails.Status = (int)HttpStatusCode.Conflict;
+                            problemDetails.Detail = "This username is reserved.";
+                            problemDetails.Extensions["code"] = "USERNAME_RESERVED";
+                            break;
+                        }
 
                         problemDetails.Extensions["errors"] = validationEx.Errors;
                     }

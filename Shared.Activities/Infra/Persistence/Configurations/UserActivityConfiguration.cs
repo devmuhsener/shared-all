@@ -116,24 +116,20 @@ public class UserActivityConfiguration : IEntityTypeConfiguration<UserActivity>
             .HasDefaultValueSql("now()")
             .IsRequired();
 
-        // B-Tree Indexes as specified in SCH-002
         builder.HasIndex(x => new { x.OwnerId, x.OccurredAt })
             .HasDatabaseName("idx_user_activities_owner_occurred")
-            .HasFilter("owner_id IS NOT NULL");
+            .IsDescending(false, true);
 
         builder.HasIndex(x => new { x.ActorId, x.ActorType, x.OccurredAt })
             .HasDatabaseName("idx_user_activities_actor_occurred")
-            .HasFilter("actor_id IS NOT NULL");
+            .IsDescending(false, false, true);
 
         builder.HasIndex(x => new { x.Verb, x.OccurredAt })
-            .HasDatabaseName("idx_user_activities_verb_occurred");
+            .HasDatabaseName("idx_user_activities_verb_occurred")
+            .IsDescending(false, true);
 
-        builder.HasIndex(x => new { x.ClientIp, x.OccurredAt })
-            .HasDatabaseName("idx_user_activities_ip_occurred")
-            .HasFilter("client_ip IS NOT NULL");
-
-        builder.HasIndex(x => x.TraceId)
-            .HasDatabaseName("idx_user_activities_trace_id")
-            .HasFilter("trace_id IS NOT NULL");
+        builder.HasIndex(x => new { x.ObjectType, x.ObjectId, x.OccurredAt })
+            .HasDatabaseName("idx_user_activities_object")
+            .IsDescending(false, false, true);
     }
 }

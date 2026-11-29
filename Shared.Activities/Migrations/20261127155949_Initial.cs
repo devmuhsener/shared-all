@@ -1,6 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Net;
-using System.Text.Json;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -34,7 +34,7 @@ namespace Shared.Activities.Migrations
                     object_type = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: true),
                     target_id = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: true),
                     target_type = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: true),
-                    metadata = table.Column<JsonDocument>(type: "jsonb", nullable: true),
+                    metadata = table.Column<Dictionary<string, object>>(type: "jsonb", nullable: true),
                     client_ip = table.Column<IPAddress>(type: "inet", nullable: true),
                     user_agent = table.Column<string>(type: "character varying(512)", maxLength: 512, nullable: true),
                     device = table.Column<string>(type: "character varying(64)", maxLength: 64, nullable: true),
@@ -53,34 +53,28 @@ namespace Shared.Activities.Migrations
                 schema: "activities",
                 table: "user_activities",
                 columns: new[] { "actor_id", "actor_type", "occurred_at" },
-                filter: "actor_id IS NOT NULL");
+                descending: new[] { false, false, true });
 
             migrationBuilder.CreateIndex(
-                name: "idx_user_activities_ip_occurred",
+                name: "idx_user_activities_object",
                 schema: "activities",
                 table: "user_activities",
-                columns: new[] { "client_ip", "occurred_at" },
-                filter: "client_ip IS NOT NULL");
+                columns: new[] { "object_type", "object_id", "occurred_at" },
+                descending: new[] { false, false, true });
 
             migrationBuilder.CreateIndex(
                 name: "idx_user_activities_owner_occurred",
                 schema: "activities",
                 table: "user_activities",
                 columns: new[] { "owner_id", "occurred_at" },
-                filter: "owner_id IS NOT NULL");
-
-            migrationBuilder.CreateIndex(
-                name: "idx_user_activities_trace_id",
-                schema: "activities",
-                table: "user_activities",
-                column: "trace_id",
-                filter: "trace_id IS NOT NULL");
+                descending: new[] { false, true });
 
             migrationBuilder.CreateIndex(
                 name: "idx_user_activities_verb_occurred",
                 schema: "activities",
                 table: "user_activities",
-                columns: new[] { "verb", "occurred_at" });
+                columns: new[] { "verb", "occurred_at" },
+                descending: new[] { false, true });
         }
 
         /// <inheritdoc />

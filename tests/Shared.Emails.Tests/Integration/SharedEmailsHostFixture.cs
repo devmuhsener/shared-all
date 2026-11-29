@@ -120,33 +120,3 @@ public sealed class SharedEmailsHostFixture : IAsyncLifetime
         }
     }
 }
-
-public sealed class SpyEmailSender : IEmailSender
-{
-    private readonly System.Collections.Concurrent.ConcurrentBag<EmailMessage> _sentEmails = [];
-
-    public IReadOnlyCollection<EmailMessage> SentEmails => _sentEmails.ToArray();
-
-    public Task SendAsync(
-        string to,
-        string subject,
-        string htmlBody,
-        string? textBody = null,
-        CancellationToken ct = default)
-    {
-        return SendAsync(new EmailMessage(to, subject, htmlBody, EmailPriority.Standard), ct);
-    }
-
-    public Task SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
-    {
-        _sentEmails.Add(message);
-        return Task.CompletedTask;
-    }
-
-    public void Clear()
-    {
-        while (_sentEmails.TryTake(out _))
-        {
-        }
-    }
-}

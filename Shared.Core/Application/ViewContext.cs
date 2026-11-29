@@ -13,6 +13,9 @@ public sealed record ViewContext(
 
     public bool HasExpand(string field) => Expands.Contains(field);
 
+    public bool CanViewAll(Guid targetUserId) =>
+        IsAdmin || (KnownIsOwner ?? (ViewerId != null && ViewerId == targetUserId));
+
     public static ViewContext Anonymous(IReadOnlySet<string>? expands = null) =>
         new() { Expands = expands ?? EmptyExpands };
 

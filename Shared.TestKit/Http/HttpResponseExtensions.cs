@@ -111,10 +111,22 @@ public static class HttpResponseExtensions
         T expectedValue)
     {
         var actual = await response.ReadPropertyAsync<T>(propertyName);
+
+
         actual.Should().Be(
             expectedValue,
             because: $"property '{propertyName}' was expected to be {expectedValue}");
 
+
+        return response;
+    }
+
+
+    public static async Task<HttpResponseMessage> ShouldHavePropertyAsync<T>(
+        this HttpResponseMessage response,
+        string propertyName)
+    {
+        await response.ReadPropertyAsync<T>(propertyName);
         return response;
     }
 

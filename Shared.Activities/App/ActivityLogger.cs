@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Shared.Activities.Domain;
 using Shared.Core.Context;
@@ -49,11 +48,12 @@ public sealed class ActivityLogger(
         var effectiveActorType = ctx.ActorType;
         var effectiveActorId = ctx.ActorId;
 
-        JsonDocument? jsonMetadata = null;
+        Dictionary<string, object>? jsonMetadata = null;
         if (metadata is { Count: > 0 })
         {
-            var json = JsonSerializer.Serialize(metadata);
-            jsonMetadata = JsonDocument.Parse(json);
+            jsonMetadata = metadata
+                .Where(kv => kv.Value is not null)
+                .ToDictionary(kv => kv.Key, kv => kv.Value!);
         }
 
         var activity = UserActivity.Create(

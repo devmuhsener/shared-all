@@ -8,7 +8,7 @@ public class ValidationException : AppException
     public ValidationException(IReadOnlyDictionary<string, string[]> errors)
         : base(
             message: "One or more validation errors occurred.",
-            code: "VALIDATION_FAILED",
+            code: "VALIDATION_ERROR",
             status: 400,
             title: "Validation Error"
         )
@@ -20,7 +20,7 @@ public class ValidationException : AppException
     public ValidationException(IEnumerable<DomainValidationError> domainErrors)
         : base(
             message: "Validation of domain rules failed.",
-            code: "DOMAIN_VALIDATION_FAILED",
+            code: "VALIDATION_ERROR",
             status: 400,
             title: "Validation Error"
         )

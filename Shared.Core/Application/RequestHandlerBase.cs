@@ -1,6 +1,5 @@
 using Shared.Core.Context;
 using Shared.Core.Domain.Exceptions;
-using UnauthorizedAccessException = Shared.Core.Domain.Exceptions.UnauthorizedAccessException;
 
 namespace Shared.Core.Application;
 
@@ -67,6 +66,8 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
             {
                 throw new NotFoundException("Resource not found.", "RESOURCE_NOT_FOUND");
             }
+
+            return;
         }
 
 
@@ -76,13 +77,25 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
 
     public void EnsureOwner(Guid resourceOwnerId)
     {
-        if (!IsUser()) return;
+        if (IsSystem() || IsAdmin()) return;
 
-        // If user, must be owner of the resource!
-        if (!Equals(resourceOwnerId, ExtractUserId()))
+        if (IsGuest())
         {
-            throw new ForbiddenException("User has no right to access this resource.");
+            throw new UnauthorizedException();
         }
+
+        if (IsUser())
+        {
+            // If user, must be owner of the resource!
+            if (!Equals(resourceOwnerId, ExtractUserId()))
+            {
+                throw new ForbiddenException("User has no right to access this resource.");
+            }
+
+            return;
+        }
+
+        throw new InvalidOperationException("Actor can be `system`, `admin`, `guest` or `user`");
     }
 
     public ViewContext GetViewContext(IReadOnlySet<string>? expands = null, Guid? resourceOwnerId = null)

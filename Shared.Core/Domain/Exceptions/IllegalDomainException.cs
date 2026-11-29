@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Numerics;
 
 namespace Shared.Core.Domain.Exceptions;
@@ -66,7 +65,8 @@ public class IllegalDomainException : BaseDomainException
             throw new ArgumentOutOfRangeException(nameof(min), "Minimum length cannot be negative.");
 
         if (max < min)
-            throw new ArgumentOutOfRangeException(nameof(max), "Maximum length must be greater than or equal to minimum length.");
+            throw new ArgumentOutOfRangeException(nameof(max),
+                "Maximum length must be greater than or equal to minimum length.");
 
         if (value is null)
             return;

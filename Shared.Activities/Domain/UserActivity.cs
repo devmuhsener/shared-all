@@ -1,5 +1,4 @@
 using System.Net;
-using System.Text.Json;
 using Shared.Core.Domain.Entities;
 using Shared.Core.Domain.Exceptions;
 
@@ -25,7 +24,7 @@ public class UserActivity : IEntity<ActivityId>
         string? objectType,
         string? targetId,
         string? targetType,
-        JsonDocument? metadata,
+        Dictionary<string, object>? metadata,
         string? clientIp,
         string? userAgent,
         string? device,
@@ -71,7 +70,7 @@ public class UserActivity : IEntity<ActivityId>
     public string? ObjectType { get; private set; }
     public string? TargetId { get; private set; }
     public string? TargetType { get; private set; }
-    public JsonDocument? Metadata { get; private set; }
+    public Dictionary<string, object>? Metadata { get; private set; }
     public IPAddress? ClientIp { get; private set; }
     public string? UserAgent { get; private set; }
     public string? Device { get; private set; }
@@ -93,7 +92,7 @@ public class UserActivity : IEntity<ActivityId>
         string? objectType = null,
         string? targetId = null,
         string? targetType = null,
-        JsonDocument? metadata = null,
+        Dictionary<string, object>? metadata = null,
         string? clientIp = null,
         string? userAgent = null,
         string? device = null,
