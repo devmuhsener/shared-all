@@ -47,6 +47,6 @@ public sealed record ExecutionContextData(
             UserAgent: null,
             Device: null,
             Country: null,
-            ClientType: "Worker"
+            ClientType: "Web"
         );
 }

@@ -1,7 +1,6 @@
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Shared.Core.Context;
-using Shared.Core.Infra.Context;
 
 namespace Shared.Core;
 

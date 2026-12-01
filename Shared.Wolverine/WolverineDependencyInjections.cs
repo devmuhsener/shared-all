@@ -4,7 +4,6 @@ using JasperFx;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Shared.Core.Infra.Context;
 using Shared.Events;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
