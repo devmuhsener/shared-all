@@ -37,7 +37,7 @@ public record Email
                 result.Errors.Add(new DomainValidationError("EMAIL_INVALID_FORMAT", "Email is invalid.", "email"));
             }
         }
-        catch (FormatException e)
+        catch (FormatException)
         {
             result.Errors.Add(new DomainValidationError("EMAIL_INVALID_FORMAT", "Email is invalid", "email"));
         }
