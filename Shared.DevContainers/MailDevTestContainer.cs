@@ -12,8 +12,7 @@ public sealed class MailDevTestContainer : IAsyncDisposable
 
     public MailDevTestContainer(int? fixedWebPort = null, int? fixedSmtpPort = null)
     {
-        var builder = new ContainerBuilder()
-            .WithImage("maildev/maildev:latest")
+        var builder = new ContainerBuilder("maildev/maildev:latest")
             .WithCleanUp(true)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(r => r.ForPort(WebUiInternalPort).ForPath("/")));
 

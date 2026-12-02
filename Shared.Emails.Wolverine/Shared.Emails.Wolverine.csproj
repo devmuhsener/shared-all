@@ -1,15 +1,28 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
 
-    <ItemGroup>
-      <ProjectReference Include="..\Shared.Emails\Shared.Emails.csproj" />
-      <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
-      <ProjectReference Include="..\Shared.Wolverine\Shared.Wolverine.csproj" />
-    </ItemGroup>
+    <!-- Package Configuration -->
+    <PackageId>DevMuhsener.Shared.Emails.Wolverine</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>devmuhsener</Authors>
+    <Company>yetenek.ai</Company>
+    <Description>A helpful library built on .NET 10</Description>
+    <PackageTags>dotnet10;utility</PackageTags>
+    <PackageOutputPath>$(HOME)/LocalNuGet</PackageOutputPath>
+
+    <!-- Generate the .nupkg file every time you build -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared.Emails\Shared.Emails.csproj" />
+    <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
+    <ProjectReference Include="..\Shared.Wolverine\Shared.Wolverine.csproj" />
+  </ItemGroup>
 
 </Project>
+

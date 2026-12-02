@@ -8,8 +8,7 @@ public sealed class PostgresTestContainer : IAsyncDisposable
 
     public PostgresTestContainer(string databaseName = "stageup", int? fixedPort = null)
     {
-        var builder = new PostgreSqlBuilder()
-            .WithImage("postgres:16-alpine")
+        var builder = new PostgreSqlBuilder("postgres:16-alpine")
             .WithDatabase(databaseName)
             .WithUsername("postgres")
             .WithPassword("postgres")

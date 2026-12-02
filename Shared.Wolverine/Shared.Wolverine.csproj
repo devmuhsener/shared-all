@@ -1,21 +1,34 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
 
-    <ItemGroup>
-      <PackageReference Include="WolverineFx" Version="6.40.0" />
-      <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.40.0" />
-      <PackageReference Include="WolverineFx.Postgresql" Version="6.40.0" />
-      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.40.0" />
-    </ItemGroup>
+    <!-- Package Configuration -->
+    <PackageId>DevMuhsener.Shared.Wolverine</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>devmuhsener</Authors>
+    <Company>yetenek.ai</Company>
+    <Description>A helpful library built on .NET 10</Description>
+    <PackageTags>dotnet10;utility</PackageTags>
+    <PackageOutputPath>$(HOME)/LocalNuGet</PackageOutputPath>
 
-    <ItemGroup>
-      <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
-      <ProjectReference Include="..\Shared.MediatR\Shared.MediatR.csproj" />
-    </ItemGroup>
+    <!-- Generate the .nupkg file every time you build -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" Version="6.40.0" />
+    <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.40.0" />
+    <PackageReference Include="WolverineFx.Postgresql" Version="6.40.0" />
+    <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.40.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
+    <ProjectReference Include="..\Shared.MediatR\Shared.MediatR.csproj" />
+  </ItemGroup>
 
 </Project>
+

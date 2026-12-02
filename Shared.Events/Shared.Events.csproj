@@ -1,20 +1,33 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Package Configuration -->
+    <PackageId>DevMuhsener.Shared.Events</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>devmuhsener</Authors>
+    <Company>yetenek.ai</Company>
+    <Description>A helpful library built on .NET 10</Description>
+    <PackageTags>dotnet10;utility</PackageTags>
+    <PackageOutputPath>$(HOME)/LocalNuGet</PackageOutputPath>
+
+    <!-- Generate the .nupkg file every time you build -->
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+  </PropertyGroup>
 
 
-    <ItemGroup>
-        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.9"/>
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.9" />
+  </ItemGroup>
 
 
-    <ItemGroup>
-      <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
-      <ProjectReference Include="..\Shared.EntityFramework\Shared.EntityFramework.csproj" />
-    </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
+    <ProjectReference Include="..\Shared.EntityFramework\Shared.EntityFramework.csproj" />
+  </ItemGroup>
 
 </Project>
+

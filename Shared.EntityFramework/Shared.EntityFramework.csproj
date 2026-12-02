@@ -6,7 +6,6 @@
     <Nullable>enable</Nullable>
 
 
-
     <!-- Package Configuration -->
     <PackageId>DevMuhsener.Shared.EntityFramework</PackageId>
     <Version>1.0.0</Version>
@@ -21,9 +20,8 @@
   </PropertyGroup>
 
 
-
   <ItemGroup>
-    
+
     <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.8">
@@ -34,9 +32,9 @@
   </ItemGroup>
 
 
-
   <ItemGroup>
     <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
   </ItemGroup>
 
 </Project>
+

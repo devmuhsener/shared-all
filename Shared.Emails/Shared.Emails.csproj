@@ -20,22 +20,23 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>
 
-<!--    <ItemGroup>-->
-<!--        <ProjectReference Include="..\Shared.Core\Shared.Core.csproj"/>-->
-<!--    </ItemGroup>-->
+    <!--    <ItemGroup>-->
+    <!--        <ProjectReference Include="..\Shared.Core\Shared.Core.csproj"/>-->
+    <!--    </ItemGroup>-->
 
     <ItemGroup>
-        <PackageReference Include="Fluid.Core" Version="2.31.0"/>
-        <PackageReference Include="MailKit" Version="4.17.0"/>
+        <PackageReference Include="Fluid.Core" Version="2.31.0" />
+       <PackageReference Include="MailKit" Version="5.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
-      <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
-      <ProjectReference Include="..\Shared.Wolverine\Shared.Wolverine.csproj" />
+        <ProjectReference Include="..\Shared.Core\Shared.Core.csproj" />
+        <ProjectReference Include="..\Shared.Events\Shared.Events.csproj" />
+        <ProjectReference Include="..\Shared.Wolverine\Shared.Wolverine.csproj" />
     </ItemGroup>
 
 </Project>
+

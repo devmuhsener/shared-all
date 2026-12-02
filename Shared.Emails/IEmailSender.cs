@@ -1,7 +1,5 @@
-using System.Runtime.InteropServices.ComTypes;
 using MailKit.Net.Smtp;
 using MailKit.Security;
-using Microsoft.Build.Framework;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
@@ -31,9 +29,9 @@ public sealed class MailKitEmailSender(IOptions<MailOptions> options, ILogger<Ma
     public async Task SendAsync(string to, string subject, string htmlBody, string? textBody = null,
         CancellationToken ct = default)
     {
-        ArgumentException.ThrowIfNullOrEmpty(to, nameof(to));
-        ArgumentNullException.ThrowIfNull(subject, nameof(subject));
-        ArgumentNullException.ThrowIfNull(htmlBody, nameof(htmlBody));
+        ArgumentException.ThrowIfNullOrEmpty(to);
+        ArgumentNullException.ThrowIfNull(subject);
+        ArgumentNullException.ThrowIfNull(htmlBody);
 
 
         var message = CreateMimeMessage(to, subject, htmlBody, textBody);
@@ -54,12 +52,12 @@ public sealed class MailKitEmailSender(IOptions<MailOptions> options, ILogger<Ma
 
             if (!string.IsNullOrWhiteSpace(_options.UserName))
             {
-                await client.AuthenticateAsync(_options.UserName, _options.Password, ct);
+                await client.AuthenticateAsync(_options.UserName, _options.Password ?? "", ct);
             }
 
             logger.LogInformation("Sending email to {Recipient} with subject '{Subject}'", to, subject);
-
-            await client.SendAsync(message, ct);
+            var sendRequest = new SmtpSendRequest(message);
+            await client.SendAsync(sendRequest, ct);
 
             logger.LogInformation("Email successfully sent to {Recipient}", to);
         }
