@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="../Shared.Core/Shared.Core.csproj" />
     <ProjectReference Include="../Shared.MediatR/Shared.MediatR.csproj" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
   </ItemGroup>
 
     <ItemGroup>
@@ -29,7 +30,7 @@
 
     <ItemGroup>
       <Folder Include="Models\" />
-    </ItemGroup>
+  </ItemGroup>
 
 
 

@@ -38,7 +38,8 @@ public static class McpClientExtensions
 
         var text = ExtractText(result);
         var deserialized = JsonSerializer.Deserialize<TResult>(text, options ?? DefaultMcpJsonOptions);
-        deserialized.Should().NotBeNull($"expected MCP tool '{toolName}' response to deserialize to {typeof(TResult).Name}");
+        deserialized.Should()
+            .NotBeNull($"expected MCP tool '{toolName}' response to deserialize to {typeof(TResult).Name}");
         return deserialized!;
     }
 
