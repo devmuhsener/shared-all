@@ -4,7 +4,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using FluentAssertions;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Shared.TestKit.Http;
 
@@ -186,6 +185,24 @@ public static class HttpResponseExtensions
     public static async Task<CustomProblemDetails> ShouldBeForbiddenAsync(this HttpResponseMessage response)
     {
         response.StatusCode.Should().Be(HttpStatusCode.Forbidden);
+        return await response.ReadAsJsonAsync<CustomProblemDetails>();
+    }
+
+    public static async Task<T> ShouldBeCreatedAsync<T>(this HttpResponseMessage response)
+    {
+        response.StatusCode.Should().Be(HttpStatusCode.Created);
+        return await response.ReadAsJsonAsync<T>();
+    }
+
+    public static async Task<T> ShouldBeOkAsync<T>(this HttpResponseMessage response)
+    {
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        return await response.ReadAsJsonAsync<T>();
+    }
+
+    public static async Task<CustomProblemDetails> ShouldBeNotFoundAsync(this HttpResponseMessage response)
+    {
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
         return await response.ReadAsJsonAsync<CustomProblemDetails>();
     }
 }

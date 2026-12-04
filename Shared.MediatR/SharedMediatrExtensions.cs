@@ -5,8 +5,6 @@ namespace Shared.MediatR;
 
 public static class SharedMediatrExtensions
 {
-
-
     public static MediatRServiceConfiguration AddSharedValidationBehavior(this MediatRServiceConfiguration cfg)
     {
         cfg.AddOpenBehavior(typeof(ValidationBehaviour<,>));

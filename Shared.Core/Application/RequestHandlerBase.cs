@@ -45,7 +45,7 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
     }
 
 
-    public void EnsureAuthorized(Guid resourceOwnerId)
+    public void EnsureAuthorized(Guid resourceOwnerId, Func<Exception>? exceptionSupplier = null)
     {
         // If actor is system or Admin, then OK.
         if (IsSystem() || IsAdmin())
@@ -64,6 +64,10 @@ public abstract class RequestHandlerBase(IExecutionContextAccessor accessor)
         {
             if (ExtractUserId() != resourceOwnerId)
             {
+                if (exceptionSupplier != null)
+                    throw exceptionSupplier.Invoke();
+
+
                 throw new NotFoundException("Resource not found.", "RESOURCE_NOT_FOUND");
             }
 
