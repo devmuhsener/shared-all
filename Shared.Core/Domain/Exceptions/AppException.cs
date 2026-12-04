@@ -14,8 +14,9 @@ public abstract class AppException : Exception
         string code,
         int status,
         string title,
-        IDictionary<string, object?>? extensions = null
-    ) : base(message)
+        IDictionary<string, object?>? extensions = null,
+        Exception? innerException = null
+    ) : base(message, innerException)
     {
         Code = code;
         Title = title;

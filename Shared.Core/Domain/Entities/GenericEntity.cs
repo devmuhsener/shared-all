@@ -1,4 +1,3 @@
-using System.Collections.ObjectModel;
 using Shared.Core.Domain.Events;
 
 namespace Shared.Core.Domain.Entities;
@@ -19,7 +18,7 @@ public abstract class GenericEntity<TId> : IEntity<TId>, IAuditable, IHasDomainE
     }
 
 
-    public DateTimeOffset CreatedAt { get; } = DateTimeOffset.UtcNow;
+    public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
 
     public DateTimeOffset? UpdatedAt { get; private set; }
 

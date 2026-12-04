@@ -1,3 +1,5 @@
+using Shared.Core.Domain.Events;
+
 namespace Shared.Core.Domain.Repositories;
 
 /// <summary>
@@ -10,6 +12,8 @@ namespace Shared.Core.Domain.Repositories;
 /// </summary>
 public interface IPlatformUnitOfWork
 {
+    void PublishEvent(IDomainEvent domainEvent);
+
     /// <summary>
     /// Opens a shared database connection, begins a transaction at
     /// <c>ReadCommitted</c> isolation, enlists every registered DbContext

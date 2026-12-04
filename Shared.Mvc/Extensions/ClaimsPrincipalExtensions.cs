@@ -21,7 +21,7 @@ public static class ClaimsPrincipalExtensions
             return userId;
         }
 
-        throw new AuthenticationRequiredException("Current user id claim is missing or invalid.");
+        throw new UnauthorizedException("Current user id claim is missing or invalid.");
     }
 
     public static bool TryGetUserId<TUserId>(this ClaimsPrincipal principal, out TUserId userId)

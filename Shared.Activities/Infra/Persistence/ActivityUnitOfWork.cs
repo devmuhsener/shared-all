@@ -15,7 +15,10 @@ public class ActivityUnitOfWork(
     ILogger<ActivityUnitOfWork> logger) : IActivityUnitOfWork
 {
     private const int MaxDomainEventDepth = 10;
+    private readonly List<IDomainEvent> _events = [];
     private IUserActivityRepository? _userActivities;
+
+    public void PublishEvent(IDomainEvent domainEvent) => _events.Add(domainEvent);
 
     public IUserActivityRepository Activities
         => _userActivities ??= new UserActivityRepository(context);

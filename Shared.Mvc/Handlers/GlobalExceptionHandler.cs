@@ -43,42 +43,13 @@ namespace Shared.Mvc.Handlers
                             [propName] = ["INVALID_FORMAT"]
                         };
                     }
+
                     break;
                 case FormatException formatEx:
                     problemDetails.Title = "One or more validation errors occurred.";
                     problemDetails.Status = (int)HttpStatusCode.BadRequest;
                     problemDetails.Detail = formatEx.Message;
                     problemDetails.Extensions["code"] = "INVALID_FORMAT";
-                    break;
-                case EntityNotFoundException enf:
-                    problemDetails.Title = "Entity not found.";
-                    problemDetails.Status = (int)HttpStatusCode.NotFound;
-                    problemDetails.Detail = enf.Message;
-                    break;
-                case IllegalDomainException illegal:
-                    problemDetails.Title = "One or more validation errors occurred.";
-                    problemDetails.Status = (int)HttpStatusCode.BadRequest;
-                    problemDetails.Detail = illegal.Message;
-                    break;
-                case InvalidRequestException invalid:
-                    problemDetails.Title = "One or more validation errors occurred.";
-                    problemDetails.Status = (int)HttpStatusCode.BadRequest;
-                    problemDetails.Detail = invalid.Message;
-                    break;
-                case DuplicateEntityException duplicate:
-                    problemDetails.Title = "Duplicate resource";
-                    problemDetails.Status = (int)HttpStatusCode.Conflict;
-                    problemDetails.Detail = duplicate.Message;
-                    break;
-                case AuthenticationRequiredException auth:
-                    problemDetails.Title = "Authenticateion Required";
-                    problemDetails.Status = (int)HttpStatusCode.Unauthorized;
-                    problemDetails.Detail = auth.Message;
-                    break;
-                case Shared.Core.Domain.Exceptions.UnauthorizedAccessException unauthorized:
-                    problemDetails.Title = "Forbidden";
-                    problemDetails.Status = (int)HttpStatusCode.Forbidden;
-                    problemDetails.Detail = unauthorized.Message;
                     break;
                 case FluentValidation.ValidationException validation:
 

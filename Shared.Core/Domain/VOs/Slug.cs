@@ -6,8 +6,10 @@ public record Slug
 {
     internal Slug(string value)
     {
-        IllegalDomainException.ThrowIfRequired(value, nameof(Slug));
-        IllegalDomainException.ThrowIfInvalidLength(value, nameof(Slug), 1, 255);
+        if (string.IsNullOrWhiteSpace(value))
+            throw new BadRequestException("Slug is required.", "SLUG_REQUIRED");
+        if (value.Length is < 1 or > 255)
+            throw new BadRequestException("Slug length must be between 1 and 255.", "SLUG_INVALID_LENGTH");
         Value = value;
     }
 
