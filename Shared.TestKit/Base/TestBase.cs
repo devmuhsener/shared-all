@@ -1,4 +1,5 @@
 using Shared.Core.Context;
+using Shared.Core.Domain.VOs;
 using Shared.TestKit.Activities;
 using Shared.TestKit.Context;
 using Shared.TestKit.Hosting;
@@ -19,6 +20,8 @@ public abstract class TestBase(ITestFixture fixture)
 
     public ExecutionContextBuilder ContextBuilder => new();
     public ExecutionContextData RandomContext => ContextBuilder.Build();
-    
 
+
+    protected static ExecutionContextData ExecutionContextFor(UserId actorId) =>
+        new ExecutionContextBuilder().WithActorId(actorId.Value.ToString()).Build();
 }

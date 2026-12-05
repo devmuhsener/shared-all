@@ -15,6 +15,7 @@ public static class DependencyInjection
     {
         services.AddSharedForwardedHeaders(configuration!);
         services.AddSharedErrorHandling();
+        services.AddHttpContextAccessor();
 
 
         // Add Configuration
